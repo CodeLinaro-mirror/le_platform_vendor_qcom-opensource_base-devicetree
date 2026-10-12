@@ -6243,8 +6243,9 @@
 		power-domains = <&scmi8_pd 0>, <&scmi8_pd 1>, <&scmi8_dvfs 0>, <&scmi8_dvfs 1>;
 		power-domain-names = "power_core", "power_mdio", "perf_serdes", "perf_5g_serdes";
 
-		pinctrl-0 = <&ethernet1_default>;
-		pinctrl-names = "default";
+		pinctrl-0 = <&ethernet1_default &ethernet1_pps_o_active>;
+		pinctrl-1 = <&ethernet1_default &ethernet1_pps_o_sleep>;
+		pinctrl-names = "default", "sleep";
 
 		snps,tso;
 
