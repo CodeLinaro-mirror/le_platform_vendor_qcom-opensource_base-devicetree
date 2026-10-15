@@ -1549,4 +1549,12 @@
 		reg = <0x0 0x1fc0000 0x0 0x00040000>; /* IPCC_FUSA_ERR_BASE_ADDR */
 		interrupts = <GIC_SPI 336 IRQ_TYPE_LEVEL_HIGH>; /* IPCC_FUSA_IRQ: GIC hw ID 368 */
 	};
+
+	// Glink zero copy vdev-device node
+	umd_glink_loopback@1fc0000 {
+		compatible = "qcom,vdev-device";
+		reg = <0x0 0x1fc0000 0x0 0x00040000>,   /* index 0: BASE_ADDR */
+			<0x0 0x89B00000 0x0 0x400000>,  /* index 1: SMEM (same as umd_glink) */
+			<0x0 0x01FD4000 0x0 0x1000>;    /* index 2: JTAG (same as umd_glink) */
+	};
 };
