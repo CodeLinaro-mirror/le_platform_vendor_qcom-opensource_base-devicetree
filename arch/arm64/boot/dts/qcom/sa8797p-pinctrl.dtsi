@@ -99,6 +99,33 @@
 			drive-strength = <16>;
 			bias-pull-up;
 		};
+
+		ethernet1_pps_o {
+			ethernet1_pps_o_sleep: ethernet1_pps_o_sleep {
+				mux {
+					pins = "gpio41", "gpio42", "gpio43", "gpio44";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio41", "gpio42", "gpio43", "gpio44";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+			ethernet1_pps_o_active: ethernet1_pps_o_active {
+				mux {
+					pins = "gpio41", "gpio42", "gpio43", "gpio44";
+					function = "emac1_ptp";
+				};
+
+				config {
+					pins = "gpio41", "gpio42", "gpio43", "gpio44";
+					drive-strength = <8>;
+				};
+			};
+		};
 	};
 
 	aud_intfc4_sck {
