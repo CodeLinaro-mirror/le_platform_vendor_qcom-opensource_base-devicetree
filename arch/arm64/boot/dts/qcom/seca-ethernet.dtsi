@@ -48,7 +48,6 @@
 			<&apps_smmu_2 0x1208 0x0>,
 			<&apps_smmu_2 0x1209 0x0>,
 			<&apps_smmu_2 0x120a 0x0>;
-		qcom,iommu-dma = "bypass";
 
 		power-domains = <&scmi7_pd 0>, <&scmi7_pd 1>, <&scmi7_dvfs 0>, <&scmi7_dvfs 1>;
 		power-domain-names = "power_core", "power_mdio", "perf_serdes", "perf_5g_serdes";
