@@ -53,6 +53,10 @@
 	status = "okay";
 };
 
+&ufshc2_mem {
+	status = "okay";
+};
+
 &pcie0 {
 	power-domains = <&scmi5_pd 0>;
 	power-domain-names = "power";

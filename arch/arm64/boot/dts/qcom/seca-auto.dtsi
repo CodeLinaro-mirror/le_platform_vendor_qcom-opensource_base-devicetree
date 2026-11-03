@@ -143,8 +143,16 @@
 	status = "okay";
 };
 
+&scmi4 {
+	status = "okay";
+};
+
 &ufshc_mem {
 	status = "okay";
+};
+
+&ufshc2_mem {
+	status = "disabled";
 };
 
 &scmi26 {
