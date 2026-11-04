@@ -68,5 +68,11 @@
 			qcom,dma-heap-type = <HEAP_TYPE_CARVEOUT>;
 			memory-region = <&qcipc_pvm_nonsafe_mem>;
 		};
+
+		qcom,resource-scheduler {
+			qcom,dma-heap-name = "qcom,resource-scheduler";
+			qcom,dma-heap-type = <HEAP_TYPE_CARVEOUT>;
+			memory-region = <&resource_scheduler_mem>;
+		};
 	};
 };
