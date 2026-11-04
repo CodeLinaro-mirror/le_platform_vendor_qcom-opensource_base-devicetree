@@ -1664,7 +1664,7 @@
 
 		tsc: tsc@1c80000 {
 			compatible = "qcom,tsc";
-			reg = <0x0 0x01c80000 0x0 0x2000>,
+			reg = <0x0 0x01c80000 0x0 0x5000>,
 			      <0x0 0x01c87000 0x0 0x1000>,
 			      <0x0 0x01ca0000 0x0 0x20000>,
 			      <0x0 0x01f9e100 0x0 0x4>;
@@ -1675,13 +1675,10 @@
 			clock-names = "cfg_ahb",
 				      "cntr",
 				      "etu";
-			interrupts = <GIC_SPI 290 IRQ_TYPE_LEVEL_HIGH>,
-				     <GIC_SPI 169 IRQ_TYPE_LEVEL_HIGH>;
-			interrupt-names = "tscss_fusa_irq",
-					  "etu_summary_irq";
+			interrupts = <GIC_SPI 169 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "etu_summary_irq";
 			qcom,tsc-nsec-update;
 			qcom,tsc-frame-pulse-gen;
-			qcom,tsc-safety;
 
 			slice@1 {
 				qcom,etu-event-sel = <1>;
