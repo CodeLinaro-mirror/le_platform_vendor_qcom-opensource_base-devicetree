@@ -31,6 +31,38 @@
 		compatible = "qcom,nhlos-logs-mem", "qcom,nhlos-logs";
 		memory-region = <&cpucp_nlog>;
 	};
+
+	/*
+	 * Named DMA-BUF registry (qcom,named-dmabuf), local-only instance.
+	 *
+	 * No memory-region: carveout validation is skipped, so any allocator
+	 * (system heap included) can be registered via NAMED_DMABUF_IOC_CREATE.
+	 * The cross-VM ioctls are unavailable on this instance --
+	 * IOC_GET_EXPORT_INFO returns -EOPNOTSUPP and IOC_IMPORT_REMOTE
+	 * returns -ENODEV.  Adding a memory-region here would enable those,
+	 * but would also make IOC_CREATE reject non-contiguous buffers
+	 * (e.g. system-heap allocations) with -EINVAL.
+	 *
+	 * Creates /dev/named_dmabuf_local/ctrl for ioctls, plus
+	 * /dev/named_dmabuf_local/<name> per registered buffer.
+	 */
+	named_dmabuf_local: named_dmabuf_local {
+		compatible = "qcom,named-dmabuf";
+		instance-name = "local";
+	};
+
+	named_dmabuf_qcipc_pvm_safe: named_dmabuf_qcipc_pvm_safe {
+		compatible = "qcom,named-dmabuf";
+		instance-name = "qcipc_pvm_safe";
+		memory-region = <&qcipc_pvm_safe_mem>;
+	};
+
+	named_dmabuf_qcipc_pvm_nonsafe: named_dmabuf_qcipc_pvm_nonsafe {
+		compatible = "qcom,named-dmabuf";
+		instance-name = "qcipc_pvm_nonsafe";
+		memory-region = <&qcipc_pvm_nonsafe_mem>;
+	};
+
 };
 
 &{/reserved-memory} {
@@ -64,6 +96,23 @@
 		reusable;
 		alignment = <0x0 0x400000>;
 		size = <0x0 0x1400000>; /* 20M */
+	};
+
+	qcipc_pvm_safe_mem: qcipc_pvm_safe_mem@A00000000 {
+		compatible = "shared-dma-pool";
+		reg = <0xA 0x00000000 0x0 0x03000000>;
+		no-map;
+		gunyah-label = <0x92>;
+		qcom,is-shared;
+	};
+
+	qcipc_pvm_nonsafe_mem: qcipc_pvm_nonsafe_mem {
+		compatible = "shared-dma-pool";
+		reg = <0x0 0x00000000 0x0 0x00000000>;
+		no-map;
+		gunyah-label = <0x93>;
+		qcom,is-shared;
+		status = "disabled";
 	};
 
 	tz_start_count: tz_start_count {
@@ -261,6 +310,13 @@
 		hyplog-address-offset = <0x410>;
 		hyplog-size-offset = <0x414>;
 		tmecrashdump-address-offset = <0x87000000>;
+		memory-region = <&tzffi_mem>;
+	};
+
+	qcom_tzffi {
+		compatible = "qcom,tzffi";
+		memory-region = <&tzffi_mem>;
+		qcom,sku-reg = <&qfprom_tcsr_softsku>;
 	};
 
 	qcom,secure-buffer {
@@ -715,4 +771,3 @@
 		qcom,dev-name = "scmi_sdhc4";
 	};
 };
-

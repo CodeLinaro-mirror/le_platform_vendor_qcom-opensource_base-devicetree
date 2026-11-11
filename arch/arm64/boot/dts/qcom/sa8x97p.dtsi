@@ -20,7 +20,7 @@
 	};
 
 	chosen {
-		bootargs = "pd_ignore_unused";
+		bootargs = "pd_ignore_unused cpufreq.off=1";
 	};
 
 	clocks {
@@ -951,9 +951,9 @@
 			reg = <0x8 0xc0000000 0x0 0x20000000>;
 		};
 
-		tzffi_heap_mem: tzffi_heap_region@95f000000 {
+		tzffi_heap_mem: tzffi_heap_region@95ff00000 {
 			no-map;
-			reg = <0x9 0x5f000000 0x0 0x100000>;
+			reg = <0x9 0x5ff00000 0x0 0x100000>;
 		};
 
 		dump_mem: mem-dump-region {
@@ -6214,8 +6214,20 @@
 		reg-names = "stmmaceth", "rgmii";
 
 		interrupts = <GIC_SPI 820 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_SPI 361 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "macirq", "sfty";
+			     <GIC_SPI 361 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 743 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 744 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 729 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 730 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 731 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 732 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 733 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 734 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 735 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 736 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "macirq", "sfty", "dma_tx_rx0", "dma_tx_rx1", "dma_tx_rx2",
+				 "dma_tx_rx3", "dma_tx_rx4", "dma_tx_rx5", "dma_tx_rx6",
+				 "dma_tx_rx7", "dma_tx_rx8", "dma_tx_rx9";
 
 		iommus = <&apps_smmu_2 0x11c1 0x8>,
 			 <&apps_smmu_2 0x11c2 0x1>,
