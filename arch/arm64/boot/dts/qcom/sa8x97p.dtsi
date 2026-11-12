@@ -3196,14 +3196,14 @@
 
 		/*
 		 * Vsense Calibration Fuse
-		 * QFPROM_CORR_CALIBRATION_ROW124_MSB @ 0x360CA5AC
-		 * Bits [28:26]:
+		 * QFPROM_CORR_CALIBRATION_ROW124_MSB @ 0x360D4ED4
+		 * Bits [25:23]:
 		 *   0x0       -> Vsense calibration not fused -> voltage monitoring must not be enabled
 		 *   0x1 - 0x7 -> Vsense calibration fused     -> voltage monitoring can be enabled
 		 */
-		qfprom_vsense: qfprom@360ca5ac {
+		qfprom_vsense: qfprom@360d4ed4 {
 			compatible = "qcom,qfprom";
-			reg = <0x0 0x360ca5ac 0x0 0x4>;
+			reg = <0x0 0x360d4ed4 0x0 0x4>;
 			#address-cells = <1>;
 			#size-cells = <1>;
 		};
