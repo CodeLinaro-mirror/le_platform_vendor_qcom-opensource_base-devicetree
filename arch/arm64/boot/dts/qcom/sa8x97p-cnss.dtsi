@@ -58,6 +58,14 @@
 		qcom,firmware-managed-resources;
 		power-domains = <&scmi25_pd 0>, <&scmi25_pd 1>;
 		power-domain-names = "bt_ldo", "bt_gpio";
+		/*
+		 * Keep bt_gpio (BT_EN) HIGH during system STR via GENPD_FLAG_ACTIVE_WAKEUP.
+		 * NOTE: bt_ldo (scmi25_pd 0) is shared with wlan_ldo (scmi25_pd 0 in cnss node).
+		 * bt_ldo stays powered during STR because WLAN sets GENPD_FLAG_ALWAYS_ON on
+		 * scmi25_pd 0 when qcom,genpd-suspend-on is set. If WLAN ever removes that
+		 * property, bt_ldo loses protection and must be handled explicitly here.
+		 */
+		qcom,genpd-suspend-on;
 		status = "disabled";
 	};
 };
