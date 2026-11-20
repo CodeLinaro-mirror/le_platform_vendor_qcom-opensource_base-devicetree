@@ -1544,6 +1544,10 @@
 	remote-vmids = <2 3>;
 };
 
+&domain_ss3 {
+	arm,psci-suspend-param = <0x0200C353>;
+};
+
 &soc {
 	ddr_bwprofiler: ddr_bwprofiler {
 		compatible = "qcom,sa8797_ddr_bwprofiler";
