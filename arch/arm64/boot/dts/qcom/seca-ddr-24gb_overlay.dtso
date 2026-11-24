@@ -11,3 +11,13 @@
 / {
 	compatible = "qcom,seca-ride-sx", "qcom,seca-qam-ride-sx", "qcom,seca-adp-star";
 };
+
+/* 128MB at the start of the PVM non-ECC region (24GB), per HSR 9152 LCP_Range_SecaAU */
+&non_ecc_heap_mem {
+	reg = <0xA 0x20000000 0x0 0x08000000>;
+	status = "okay";
+};
+
+&non_ecc_heap {
+	status = "okay";
+};

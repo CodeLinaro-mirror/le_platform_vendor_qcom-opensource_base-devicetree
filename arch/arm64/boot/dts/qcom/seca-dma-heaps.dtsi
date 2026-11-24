@@ -38,6 +38,14 @@
 			qcom,dma-heap-type = <HEAP_TYPE_CARVEOUT>;
 			memory-region = <&soccp_fe_vm_2>;
 		};
+
+		/* enabled together with non_ecc_heap_mem by DDR-specific overlay */
+		non_ecc_heap: qcom,non-ecc {
+			qcom,dma-heap-name = "qcom,non-ecc";
+			qcom,dma-heap-type = <HEAP_TYPE_CARVEOUT>;
+			memory-region = <&non_ecc_heap_mem>;
+			status = "disabled";
+		};
 	};
 
 	qcom,tzcom {
