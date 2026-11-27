@@ -22,8 +22,12 @@
 
 		linux,pci-domain = <0>;
 
-		interrupts = <GIC_SPI 140 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "global_int";
+		interrupts = <GIC_SPI 140 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 370 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 369 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "global_int",
+				"safety_uncorr_int",
+				"safety_corr_int";
 
 		interrupt-parent = <&intc>;
 		#interrupt-cells = <1>;
@@ -71,8 +75,12 @@
 
 		linux,pci-domain = <1>;
 
-		interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "global_int";
+		interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 372 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 371 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "global_int",
+				"safety_uncorr_int",
+				"safety_corr_int";
 
 		interrupt-parent = <&intc>;
 		#interrupt-cells = <1>;
@@ -120,8 +128,12 @@
 
 		linux,pci-domain = <2>;
 
-		interrupts = <GIC_SPI 464 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "global_int";
+		interrupts = <GIC_SPI  464 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 374 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 373 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "global_int",
+				"safety_uncorr_int",
+				"safety_corr_int";
 
 		interrupt-parent = <&intc>;
 		#interrupt-cells = <1>;
@@ -169,8 +181,12 @@
 
 		linux,pci-domain = <3>;
 
-		interrupts = <GIC_SPI 465 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "global_int";
+		interrupts = <GIC_SPI  465 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 376 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 375 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "global_int",
+				"safety_uncorr_int",
+				"safety_corr_int";
 
 		interrupt-parent = <&intc>;
 		#interrupt-cells = <1>;
