@@ -1551,6 +1551,21 @@
 
 &domain_ss3 {
 	arm,psci-suspend-param = <0x0200C353>;
+	qcom,system-suspend-only;
+};
+
+&{/cpus/domain-idle-states} {
+	domain_ss3_idle: domain-sleep-1 {
+		compatible = "domain-idle-state";
+		arm,psci-suspend-param = <0x02000153>;
+		entry-latency-us = <2800>;
+		exit-latency-us = <4400>;
+		min-residency-us = <10150>;
+	};
+};
+
+&system_pd {
+	domain-idle-states = <&domain_ss3_idle>, <&domain_ss3>;
 };
 
 &soc {
