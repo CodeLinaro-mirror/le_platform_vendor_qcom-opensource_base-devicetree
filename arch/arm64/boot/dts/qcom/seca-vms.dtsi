@@ -501,6 +501,7 @@
 
 	dice_vm_0_mem: dice_vm_0_mem@8083F000 {
 		no-map;
+		qcom,is-shared;
 		reg = <0x0 0x8083F000 0x0 0x1000>;
 		gunyah-label = <0x67>;
 	};
