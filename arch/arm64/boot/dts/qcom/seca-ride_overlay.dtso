@@ -23,6 +23,7 @@
 &{/} {
 	qcom,board-id = <0x01010025 1>;
 	qcom,msm-id = <742 0x10000>;
+	qcom,sku-id = <0x0>;
 
 	tz_start_count {
 		compatible = "qcom,nhlos-logs-io", "qcom,nhlos-logs";

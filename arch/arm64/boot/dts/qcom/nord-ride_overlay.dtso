@@ -24,6 +24,7 @@
 	model = "Qualcomm Technologies, Inc. NORD v2 QAM RIDE-SX";
 	qcom,board-id = <0x01010025 1>;
 	qcom,msm-id = <689 0x20000>, <690 0x20000>;
+	qcom,sku-id = <0x100>;
 };
 
 &{/} {

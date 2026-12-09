@@ -14,6 +14,7 @@
 	model = "Qualcomm Technologies, Inc. NORD v2 NON-SAFE IVI RIDE-SX";
 	compatible = "qcom,nord-ride-non-safe-ivi", "qcom,non-safe-ivi",
 		     "qcom,nord-ride", "qcom,nord";
+	qcom,sku-id = <0x0>;
 };
 
 &cpu0 {

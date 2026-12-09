@@ -15,6 +15,7 @@
 	compatible = "qcom,nord-ride-pcie-ep", "qcom,sa8x97p-qam-ride-sx",
 		     "qcom,nord-ride", "qcom,nord";
 	qcom,board-id = <0x04010025 4>;
+	qcom,sku-id = <0x0>;
 };
 
 &pcie0_ep {
