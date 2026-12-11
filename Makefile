@@ -23,6 +23,7 @@ dtb-y += arch/arm64/boot/dts/qcom/sa8x97p-v2-ride-sx-pcie-ep.dtb
 dtb-y += arch/arm64/boot/dts/qcom/sa8x97p-v2-flex-adp-star.dtb
 dtb-y += arch/arm64/boot/dts/qcom/sa8797p-overlay.dtbo
 dtb-y += arch/arm64/boot/dts/qcom/sa8797p-qvp.dtb
+dtb-y += arch/arm64/boot/dts/qcom/sa8797p-v2-safe-ivi-adp-star.dtb
 
 #DDR Overlay
 dtb-y += arch/arm64/boot/dts/qcom/sa8797p-ddr-32gb_overlay.dtbo
