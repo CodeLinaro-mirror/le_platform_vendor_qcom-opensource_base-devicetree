@@ -15,7 +15,6 @@
 #include "sa8797p-vms.dtsi"
 #include "sa8797p-dma-heaps.dtsi"
 #include "sa8797p-vms-lv.dtsi"
-#include "nord-usb.dtsi"
 
 / {
 	compatible = "qcom,nord-ride", "qcom,nord";
@@ -121,18 +120,6 @@
 };
 
 &scmi12 {
-	status = "okay";
-};
-
-&usb_0 {
-	status = "okay";
-};
-
-&usb_0_eusbphy {
-	status = "okay";
-};
-
-&usb_0_qmpphy {
 	status = "okay";
 };
 
@@ -357,6 +344,14 @@
 
 
 &{/smp2p-adsp} {
+	status = "disabled";
+};
+
+&{/smp2p-adsp1} {
+	status = "disabled";
+};
+
+&{/smp2p-adsp2} {
 	status = "disabled";
 };
 
@@ -1275,24 +1270,6 @@
                 qcom,dev-name = "test_scmi_power";
         };
 
-	scmi_usb2 {
-		compatible = "qcom,uscmi";
-
-		power-domains = <&scmi2_pd 0>, <&scmi2_pd 1>;
-		power-domain-names = "usb_transfer", "usb_core";
-
-		qcom,dev-name = "scmi_usb2";
-	};
-
-	scmi_usb2_phy2 {
-		compatible = "qcom,uscmi";
-
-		power-domains = <&scmi14_pd 0>, <&scmi14_pd 1>;
-		power-domain-names = "usb_transfer", "usb_core";
-
-		qcom,dev-name = "scmi_usb2_phy2";
-	};
-
 	scmi_uart14 {
 		compatible = "qcom,uscmi";
 
@@ -1402,30 +1379,6 @@
 		power-domain-names = "gpce_core0", "gpce_core1", "gpce_core2";
 
 		qcom,dev-name = "scmi_gpce";
-	};
-
-	scmi_usb1 {
-		compatible = "qcom,uscmi";
-		power-domains = <&scmi1_pd 0>, <&scmi1_pd 1>;
-		power-domain-names = "usb_transfer", "usb_core";
-
-		qcom,dev-name = "scmi_usb1";
-	};
-
-	scmi_usb1_phy2 {
-		compatible = "qcom,uscmi";
-		power-domains = <&scmi13_pd 0>, <&scmi13_pd 1>;
-		power-domain-names = "usb_transfer", "usb_core";
-
-		qcom,dev-name = "scmi_usb1_phy2";
-	};
-
-	scmi_usb1_qmp {
-		compatible = "qcom,uscmi";
-		power-domains = <&scmi13_pd 2>, <&scmi13_pd 3>;
-		power-domain-names = "usb_transfer", "usb_core";
-
-		qcom,dev-name = "scmi_usb1_qmp";
 	};
 
 	scmi_infra0 {
