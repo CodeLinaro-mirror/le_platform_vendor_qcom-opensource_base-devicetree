@@ -1033,6 +1033,49 @@
 		qcom,vmid = <3>;
 	};
 
+	scmi_usb2 {
+		compatible = "qcom,uscmi";
+		power-domains = <&scmi2_pd 0>, <&scmi2_pd 1>;
+		power-domain-names = "usb_transfer", "usb_core";
+		qcom,dev-name = "scmi_usb2";
+	};
+
+	scmi_usb2_phy2 {
+		compatible = "qcom,uscmi";
+		power-domains = <&scmi14_pd 0>, <&scmi14_pd 1>;
+		power-domain-names = "usb_transfer", "usb_core";
+		qcom,dev-name = "scmi_usb2_phy2";
+	};
+
+	scmi_usb1 {
+		compatible = "qcom,uscmi";
+		power-domains = <&scmi1_pd 0>, <&scmi1_pd 1>;
+		power-domain-names = "usb_transfer", "usb_core";
+		qcom,dev-name = "scmi_usb1";
+	};
+
+	scmi_usb1_phy2 {
+		compatible = "qcom,uscmi";
+		power-domains = <&scmi13_pd 0>, <&scmi13_pd 1>;
+		power-domain-names = "usb_transfer", "usb_core";
+		qcom,dev-name = "scmi_usb1_phy2";
+	};
+
+	scmi_usb1_qmp {
+		compatible = "qcom,uscmi";
+		power-domains = <&scmi13_pd 2>, <&scmi13_pd 3>;
+		power-domain-names = "usb_transfer", "usb_core";
+		qcom,dev-name = "scmi_usb1_qmp";
+	};
+
+	scmi_sdhc4 {
+		compatible = "qcom,uscmi";
+		power-domains = <&scmi34_pd 0>, <&scmi34_dvfs 0>;
+		power-domain-names = "power", "perf";
+
+		qcom,dev-name = "scmi_sdhc4";
+	};
+
 	scmi_nsp0 {
 		compatible = "qcom,uscmi";
 
