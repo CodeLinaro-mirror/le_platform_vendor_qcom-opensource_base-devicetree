@@ -355,6 +355,14 @@
 	status = "disabled";
 };
 
+&remoteproc_soccp {
+	status = "disabled";
+};
+
+&{/smp2p-soccp} {
+	status = "disabled";
+};
+
 &{/smp2p-cdsp0} {
 	status = "disabled";
 };
